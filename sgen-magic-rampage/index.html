@@ -36,224 +36,344 @@
     }
     </script>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
     <style>
-        /* --- CLASSIC DARK HIGH-CONTRAST THEME --- */
+        /* --- NEOBRUTALISM THEME (MOBILE-FIRST) --- */
         :root {
-            --primary: #38bdf8;
-            --secondary: #60a5fa;
-            --danger: #f43f5e;
-            --bg: #111827;
-            --card-bg: #1f2937;
-            --text: #f9fafb;
-            --text-muted: #9ca3af;
-            --border: #374151;
-            --border-hover: #4b5563;
+            --ground: #FFFDF5;
+            --surface: #FFFFFF;
+            --ink: #000000;
+            --text-muted: #262626;
+            --yellow: #FFE500;
+            --pink: #FF6B9D;
+            --lime: #A3E635;
+            --cyan: #38BDF8;
+            --lilac: #C4B5FD;
+            --orange: #FF9F43;
+            --focus-ring: #0047FF;
+            --border-w: 3px;
+            --shadow: 4px 4px 0 #000000;
+            --shadow-lg: 6px 6px 0 #000000;
+            --font-display: 'Syne', 'Space Grotesk', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --font-body: 'Space Grotesk', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         }
 
         * { box-sizing: border-box; }
 
         body {
-            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            background-color: var(--bg);
-            color: var(--text);
+            font-family: var(--font-body);
+            background-color: var(--ground);
+            color: var(--ink);
             margin: 0;
-            padding: 20px 12px;
+            padding: 12px 10px 32px;
             display: flex;
             flex-direction: column;
             align-items: center;
-            line-height: 1.6;
+            line-height: 1.55;
         }
 
-        /* --- HEADER & HERO --- */
+        a:focus-visible,
+        button:focus-visible,
+        img[tabindex]:focus-visible,
+        summary:focus-visible {
+            outline: 3px solid var(--focus-ring);
+            outline-offset: 3px;
+        }
+
+        /* --- BACK NAV --- */
+        .back-nav {
+            width: 100%;
+            max-width: 850px;
+            margin-bottom: 14px;
+            padding-inline-end: 64px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--surface);
+            color: var(--ink);
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 700;
+            padding: 8px 14px;
+            min-height: 44px;
+            border: var(--border-w) solid var(--ink);
+            box-shadow: var(--shadow);
+            transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.1s ease;
+        }
+
+        .back-link:hover {
+            background: var(--yellow);
+        }
+
+        .back-link:active {
+            transform: translate(4px, 4px);
+            box-shadow: none;
+        }
+
+        /* --- MAIN CONTAINER --- */
         .main-container {
             width: 100%;
             max-width: 850px;
-            background: var(--card-bg);
-            border-radius: 8px;
-            padding: 32px;
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
-            border: 1px solid var(--border);
+            background: var(--surface);
+            padding: 20px 14px;
+            border: var(--border-w) solid var(--ink);
+            box-shadow: var(--shadow-lg);
         }
 
+        /* --- HERO SECTION --- */
         .hero-section {
             text-align: center;
-            margin-bottom: 32px;
+            margin-bottom: 24px;
+            padding-bottom: 22px;
+            border-bottom: var(--border-w) solid var(--ink);
+        }
+
+        .hero-icon-wrap {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 14px;
         }
 
         .app-icon {
-            width: 100px;
-            height: 100px;
-            border-radius: 12px;
-            margin-bottom: 16px;
-            border: 2px solid var(--primary);
+            display: block;
+            width: 84px;
+            height: 84px;
+            background: var(--yellow);
+            border: var(--border-w) solid var(--ink);
+            box-shadow: var(--shadow);
+        }
+
+        .hero-sticker {
+            position: absolute;
+            top: -10px;
+            right: -18px;
+            background: var(--pink);
+            color: var(--ink);
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            padding: 2px 7px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            transform: rotate(6deg);
+            pointer-events: none;
+        }
+
+        [dir="rtl"] .hero-sticker {
+            right: auto;
+            left: -18px;
+            transform: rotate(-6deg);
         }
 
         h1 {
-            font-size: 2.2rem;
+            font-family: var(--font-display);
+            font-size: 1.65rem;
+            line-height: 1.15;
             text-transform: uppercase;
-            letter-spacing: 1px;
-            margin: 0 0 8px 0;
-            color: #ffffff;
+            letter-spacing: -0.02em;
+            margin: 0 0 10px 0;
+            color: var(--ink);
             font-weight: 800;
         }
 
-        .btn-discord {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            background: #4f46e5;
-            color: white;
-            padding: 10px 20px;
-            border-radius: 6px;
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 0.88rem;
-            margin-top: 12px;
-            transition: background-color 0.15s ease;
-            min-height: 44px;
+        .hero-desc {
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 0.98rem;
+            margin: 0 0 16px 0;
         }
-        .btn-discord:hover { background: #4338ca; }
 
+        .hero-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            align-items: stretch;
+        }
+
+        .btn-discord,
         .btn-telegram {
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 8px;
-            background: #0284c7;
-            color: white;
-            padding: 10px 20px;
-            border-radius: 6px;
+            color: var(--ink);
+            padding: 12px 16px;
+            border: var(--border-w) solid var(--ink);
+            box-shadow: var(--shadow);
             text-decoration: none;
-            font-weight: 700;
+            font-weight: 800;
             font-size: 0.88rem;
-            margin-top: 12px;
-            transition: background-color 0.15s ease;
-            min-height: 44px;
-        }
-        .btn-telegram:hover { background: #0369a1; }
-
-        /* --- INFO GRID --- */
-        .info-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 12px;
-            margin-bottom: 28px;
-        }
-
-        .info-item {
-            background: #111827;
-            padding: 12px 14px;
-            border-radius: 6px;
-            border: 1px solid var(--border);
-            text-align: center;
-        }
-
-        .info-item small {
-            display: block;
-            color: var(--primary);
             text-transform: uppercase;
-            font-size: 0.68rem;
-            font-weight: 700;
-            margin-bottom: 3px;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.02em;
+            min-height: 46px;
+            transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.1s ease;
         }
 
-        .info-item span {
-            font-size: 0.95rem;
-            font-weight: 600;
+        .btn-discord { background: var(--lilac); }
+        .btn-telegram { background: var(--cyan); }
+
+        .btn-discord:hover { background: var(--yellow); }
+        .btn-telegram:hover { background: var(--lime); }
+
+        .btn-discord:active,
+        .btn-telegram:active {
+            transform: translate(4px, 4px);
+            box-shadow: none;
         }
 
         /* --- CONTENT SECTIONS --- */
         h2, h3 {
-            color: #ffffff;
+            font-family: var(--font-display);
+            color: var(--ink);
+            background: var(--yellow);
+            border: var(--border-w) solid var(--ink);
+            box-shadow: var(--shadow);
+            display: inline-block;
+            padding: 6px 12px;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
-            border-left: 4px solid var(--primary);
-            padding-left: 12px;
-            margin-top: 32px;
-            font-size: 1.25rem;
-            font-weight: 700;
+            letter-spacing: -0.01em;
+            margin: 26px 0 12px 0;
+            font-size: 1.12rem;
+            font-weight: 800;
         }
 
-        [dir="rtl"] h2, [dir="rtl"] h3 {
-            border-left: none;
-            border-right: 4px solid var(--primary);
-            padding-left: 0;
-            padding-right: 12px;
+        h3 {
+            background: var(--pink);
+            font-size: 1.02rem;
         }
 
         /* --- GALLERY --- */
         .galWrp {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-            gap: 12px;
-            margin: 16px 0;
+            grid-template-columns: 1fr;
+            gap: 14px;
+            margin: 14px 0 8px;
         }
 
         .galWrp img {
             width: 100%;
-            border-radius: 6px;
-            transition: border-color 0.15s ease;
-            border: 1px solid var(--border);
+            display: block;
+            border: var(--border-w) solid var(--ink);
+            box-shadow: var(--shadow);
             cursor: pointer;
             aspect-ratio: 72 / 31;
             object-fit: cover;
+            background: var(--ground);
+            transition: transform 0.1s ease, box-shadow 0.1s ease;
         }
 
-        .galWrp img:hover {
-            border-color: var(--primary);
+        .galWrp img:active {
+            transform: translate(4px, 4px);
+            box-shadow: none;
         }
 
         /* --- DOWNLOAD AREA --- */
+        .final-update-notice {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            background: var(--yellow);
+            padding: 14px;
+            margin: 0 0 18px;
+            border: var(--border-w) solid var(--ink);
+            box-shadow: var(--shadow);
+            color: var(--ink);
+            font-weight: 800;
+            line-height: 1.5;
+        }
+
+        .final-update-notice::before {
+            content: '📢';
+            flex-shrink: 0;
+            font-size: 1.2rem;
+            line-height: 1.4;
+        }
+
+        .final-update-notice p {
+            margin: 0;
+        }
+
         .dl-card {
-            background: #111827;
-            border-radius: 8px;
-            padding: 16px 20px;
-            margin-bottom: 12px;
+            background: var(--ground);
+            padding: 16px 14px;
+            margin-bottom: 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 14px;
+            border: var(--border-w) solid var(--ink);
+            box-shadow: var(--shadow);
+        }
+
+        .dl-info {
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            border: 1px solid var(--border);
-            transition: background-color 0.15s, border-color 0.15s;
+            gap: 12px;
         }
 
-        .dl-card:hover {
-            background: #162032;
-            border-color: var(--primary);
+        .dl-info img {
+            width: 48px;
+            height: 48px;
+            flex-shrink: 0;
+            border: 2px solid var(--ink);
+            background: var(--surface);
         }
 
-        .dl-info { display: flex; align-items: center; gap: 14px; }
-        .dl-info img { width: 44px; height: 44px; border-radius: 6px; flex-shrink: 0; }
+        .dl-title {
+            font-weight: 800;
+            font-size: 1rem;
+            color: var(--ink);
+        }
+
+        .dl-meta {
+            color: var(--text-muted);
+            font-size: 0.84rem;
+            font-weight: 700;
+        }
 
         .dl-btn {
-            background: #2563eb;
-            color: white;
-            padding: 10px 18px;
-            border-radius: 6px;
+            background: var(--lime);
+            color: var(--ink);
+            padding: 12px 18px;
+            border: var(--border-w) solid var(--ink);
+            box-shadow: var(--shadow);
             text-decoration: none;
-            font-weight: 700;
-            font-size: 0.85rem;
+            font-weight: 800;
+            font-size: 0.9rem;
             text-transform: uppercase;
             text-align: center;
             white-space: nowrap;
-            min-height: 42px;
+            min-height: 46px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            transition: background-color 0.15s ease;
+            transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.1s ease;
         }
 
-        .dl-btn:hover { background: #1d4ed8; }
+        .dl-btn:hover {
+            background: var(--yellow);
+        }
 
+        .dl-btn:active {
+            transform: translate(4px, 4px);
+            box-shadow: none;
+        }
+
+        /* --- BROWSER MODAL --- */
         .browser-modal {
             position: fixed;
             inset: 0;
             display: none;
-            align-items: center;
+            align-items: flex-start;
             justify-content: center;
-            padding: 16px;
-            background: rgba(0, 0, 0, 0.85);
+            padding: 14px;
+            background: rgba(0, 0, 0, 0.78);
             z-index: 9999;
         }
 
@@ -264,132 +384,62 @@
         .browser-modal-card {
             width: 100%;
             max-width: 440px;
-            background: #1f2937;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 20px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+            max-height: calc(100vh - 28px);
+            overflow-y: auto;
+            background: var(--surface);
+            border: var(--border-w) solid var(--ink);
+            box-shadow: var(--shadow-lg);
+            padding: 18px 16px;
         }
 
         .browser-modal-card h2 {
-            margin-top: 0;
-            margin-bottom: 10px;
-            color: var(--primary);
-            border-left: 0;
-            border-right: 0;
-            padding-left: 0;
-            padding-right: 0;
-            font-size: 1.15rem;
+            margin: 0 0 12px 0;
+            font-size: 1.05rem;
         }
 
         .browser-modal-card p {
-            margin: 0 0 10px;
-            color: #cbd5e1;
+            margin: 0 0 12px;
+            color: var(--text-muted);
             font-size: 0.92rem;
+            font-weight: 500;
         }
 
         .browser-modal-actions {
             display: flex;
+            flex-direction: column;
             gap: 10px;
-            flex-wrap: wrap;
-            justify-content: flex-end;
             margin-top: 16px;
         }
 
-        [dir="rtl"] .browser-modal-actions {
-            justify-content: flex-start;
-        }
-
-        .browser-modal-close {
-            border: none;
-            border-radius: 6px;
-            padding: 10px 16px;
-            background: var(--primary);
-            color: #0b0d14;
-            font-weight: 800;
-            cursor: pointer;
-            min-height: 42px;
-        }
-
+        .browser-modal-close,
         .browser-modal-copy {
-            border: 1px solid var(--border);
-            border-radius: 6px;
+            border: var(--border-w) solid var(--ink);
+            box-shadow: var(--shadow);
             padding: 10px 16px;
-            background: #111827;
-            color: var(--text);
-            font-weight: 700;
+            font-family: var(--font-body);
+            font-weight: 800;
+            font-size: 0.9rem;
+            color: var(--ink);
             cursor: pointer;
-            min-height: 42px;
-        }
-
-        /* --- UPDATE ANNOUNCEMENT BANNER --- */
-        .notice-banner {
-            background: linear-gradient(135deg, rgba(56, 189, 248, 0.12) 0%, rgba(37, 99, 235, 0.08) 100%);
-            border: 1px solid rgba(56, 189, 248, 0.35);
-            border-left: 4px solid var(--primary);
-            border-radius: 8px;
-            padding: 14px 18px;
-            margin-bottom: 20px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            text-align: left;
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
-        }
-
-        [dir="rtl"] .notice-banner {
-            border-left: 1px solid rgba(56, 189, 248, 0.35);
-            border-right: 4px solid var(--primary);
-            text-align: right;
-        }
-
-        .notice-icon {
-            font-size: 1.35rem;
-            line-height: 1;
-            flex-shrink: 0;
-        }
-
-        .notice-text {
-            font-size: 0.95rem;
-            font-weight: 600;
-            color: #f0f9ff;
-            line-height: 1.5;
-            margin: 0;
-        }
-
-        /* --- FOOTER --- */
-        footer {
-            margin-top: 40px;
-            text-align: center;
-            color: var(--text-muted);
-            font-size: 0.8rem;
-        }
-
-        /* --- BACK NAV --- */
-        .back-nav {
+            min-height: 44px;
             width: 100%;
-            max-width: 850px;
-            margin-bottom: 12px;
-            padding: 0 4px;
+            transition: transform 0.1s ease, box-shadow 0.1s ease;
         }
 
-        .back-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            color: var(--text-muted);
-            text-decoration: none;
-            font-size: 0.85rem;
-            transition: color 0.2s;
-        }
+        .browser-modal-copy { background: var(--cyan); }
+        .browser-modal-close { background: var(--yellow); }
 
-        .back-link:hover { color: var(--primary); }
+        .browser-modal-copy:active,
+        .browser-modal-close:active {
+            transform: translate(4px, 4px);
+            box-shadow: none;
+        }
 
         /* --- LIGHTBOX --- */
         .lightbox {
             position: fixed;
             inset: 0;
-            background: rgba(0, 0, 0, 0.92);
+            background: rgba(0, 0, 0, 0.88);
             display: none;
             align-items: center;
             justify-content: center;
@@ -402,51 +452,107 @@
 
         .lightbox img {
             max-width: 100%;
-            max-height: 90vh;
-            border-radius: 8px;
+            max-height: 86vh;
+            border: var(--border-w) solid var(--ink);
+            box-shadow: var(--shadow-lg);
+            background: var(--surface);
             object-fit: contain;
             cursor: default;
         }
 
         .lightbox-close {
             position: absolute;
-            top: 16px;
-            right: 16px;
-            width: 36px;
-            height: 36px;
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            border-radius: 50%;
-            color: #fff;
-            font-size: 1rem;
+            top: 14px;
+            right: 14px;
+            width: 44px;
+            height: 44px;
+            background: var(--yellow);
+            border: var(--border-w) solid var(--ink);
+            box-shadow: var(--shadow);
+            color: var(--ink);
+            font-size: 1.15rem;
+            font-weight: 800;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
+            transition: transform 0.1s ease, box-shadow 0.1s ease;
         }
 
+        .lightbox-close:active {
+            transform: translate(4px, 4px);
+            box-shadow: none;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            margin-top: 28px;
+            text-align: center;
+            color: var(--ink);
+            font-size: 0.84rem;
+            font-weight: 700;
+            background: var(--surface);
+            border: var(--border-w) solid var(--ink);
+            box-shadow: var(--shadow);
+            padding: 10px 16px;
+            max-width: 850px;
+            width: 100%;
+        }
+
+        footer p { margin: 0; }
+
         /* ========================================= */
-        /*          MOBILE RESPONSIVE TWEAKS         */
+        /*     TABLET & DESKTOP (MIN-WIDTH: 600px)   */
         /* ========================================= */
-        @media (max-width: 600px) {
-            body { padding: 12px 8px; }
-            .main-container { padding: 20px 14px; border-radius: 8px; }
-            .hero-section { margin-bottom: 22px; }
-            .app-icon { width: 80px; height: 80px; border-radius: 10px; margin-bottom: 12px; }
-            h1 { font-size: 1.45rem; line-height: 1.2; }
-            .btn-discord, .btn-telegram { width: 100%; padding: 12px 14px; }
-            .info-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
-            .info-item { padding: 10px 8px; }
-            .galWrp { grid-template-columns: 1fr; gap: 10px; }
-            .dl-card { flex-direction: column; text-align: center; gap: 12px; padding: 14px; }
-            .dl-info { flex-direction: column; gap: 8px; }
-            .dl-btn { width: 100%; padding: 12px 14px; }
-            .browser-modal { padding: 12px; align-items: flex-start; }
-            .browser-modal-card { max-height: calc(100vh - 24px); overflow-y: auto; padding: 16px 14px; border-radius: 8px; }
-            .browser-modal-card h2 { font-size: 1.05rem; }
-            .browser-modal-card p { font-size: 0.9rem; }
-            .browser-modal-actions { justify-content: stretch; }
-            .browser-modal-close, .browser-modal-copy { width: 100%; }
+        @media (min-width: 600px) {
+            body { padding: 24px 16px 40px; }
+            .main-container { padding: 32px; }
+            .hero-section { margin-bottom: 30px; }
+            .app-icon { width: 100px; height: 100px; }
+            h1 { font-size: 2.3rem; }
+            .hero-actions {
+                flex-direction: row;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 14px;
+            }
+            .btn-discord, .btn-telegram { width: auto; padding: 12px 22px; }
+            h2 { font-size: 1.28rem; }
+            h3 { font-size: 1.12rem; }
+            .galWrp { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+            .dl-card {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+                padding: 16px 20px;
+            }
+            .dl-btn { width: auto; }
+            .browser-modal { align-items: center; }
+            .browser-modal-actions {
+                flex-direction: row;
+                justify-content: flex-end;
+            }
+            [dir="rtl"] .browser-modal-actions { justify-content: flex-start; }
+            .browser-modal-close, .browser-modal-copy { width: auto; }
+        }
+
+        /* --- REDUCED MOTION --- */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                transition: none !important;
+                animation: none !important;
+            }
+            .back-link:active,
+            .btn-discord:active,
+            .btn-telegram:active,
+            .galWrp img:active,
+            .dl-btn:active,
+            .browser-modal-copy:active,
+            .browser-modal-close:active,
+            .lightbox-close:active {
+                transform: none !important;
+                box-shadow: none;
+            }
         }
     </style>
 </head>
@@ -469,10 +575,13 @@
 
     <div class="main-container">
         <div class="hero-section">
-            <img src="//blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEilX-GyXu4kbI2v9Jji2-BJviqYGyGSBMs9WkRnNNVx1YB5YcfaPk36hEIRUWRTbLfuaSCNSSeaxd9B4lKC2qNgaoYYKtffywtr1FPsTKh_9IlUKpUJ3fIsnyYFgcxWE3cb7mW7BT08YYjTD5ScmqR__FogajqI6X-w_3sq3bJDml-T7Q/s90/image.png" alt="SGen-9 Magic Rampage mod icon" class="app-icon">
+            <div class="hero-icon-wrap">
+                <img src="//blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEilX-GyXu4kbI2v9Jji2-BJviqYGyGSBMs9WkRnNNVx1YB5YcfaPk36hEIRUWRTbLfuaSCNSSeaxd9B4lKC2qNgaoYYKtffywtr1FPsTKh_9IlUKpUJ3fIsnyYFgcxWE3cb7mW7BT08YYjTD5ScmqR__FogajqI6X-w_3sq3bJDml-T7Q/s90/image.png" alt="SGen-9 Magic Rampage mod icon" class="app-icon">
+                <span class="hero-sticker" aria-hidden="true">★ v8.8.8</span>
+            </div>
             <h1>SGen-9 Magic Rampage</h1>
-            <p style="color: var(--text-muted)" data-i18n="hero_desc">Expanded world with hundreds of new dungeons and equipment.</p>
-            <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+            <p class="hero-desc" data-i18n="hero_desc">Expanded world with hundreds of new dungeons and equipment.</p>
+            <div class="hero-actions">
                 <a href="https://discord.gg/PHjTvMpXtV" target="_blank" rel="noopener noreferrer" class="btn-discord">
                     <img src="https://cdn-icons-png.flaticon.com/512/5968/5968756.png" width="20" alt=""> <span data-i18n="btn_discord">JOIN COMMUNITY DISCORD</span>
                 </a>
@@ -480,15 +589,6 @@
                     <img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg" width="20" alt=""> <span data-i18n="btn_telegram">JOIN TELEGRAM</span>
                 </a>
             </div>
-        </div>
-
-        <div class="info-grid">
-            <div class="info-item"><small data-i18n="info_version">Version</small><span>8.8.8 (SGen-9)</span></div>
-            <div class="info-item"><small data-i18n="info_size">Size</small><span>200 MB</span></div>
-            <div class="info-item"><small data-i18n="info_category">Category</small><span data-i18n="val_category">Action / RPG</span></div>
-            <div class="info-item"><small data-i18n="info_price">Price</small><span style="color: var(--primary)" data-i18n="val_price">FREE</span></div>
-            <div class="info-item"><small data-i18n="info_platform">Platform</small><span data-i18n="val_platform">Android, Win, Linux</span></div>
-            <div class="info-item"><small data-i18n="info_mod_features">MOD Features</small><span data-i18n="val_mod_features">1000+ Items</span></div>
         </div>
 
         <h2 data-i18n="section_discover">Discover the SGen Experience</h2>
@@ -506,31 +606,19 @@
 
         <h2 data-i18n="section_downloads">Available Downloads</h2>
 
-        <div class="notice-banner">
-            <span class="notice-icon">📢</span>
-            <div class="notice-text" data-i18n="update_notice">A new version will be updated on 27/10/2026 at 20:00 (8:00 PM) GMT+7, please wait.</div>
-        </div>
+        <aside class="final-update-notice" role="note">
+            <p data-i18n="final_update_notice">This is the final update. Thank you for your continued support. I will remove all Magic Rampage content in December 2026.</p>
+        </aside>
 
         <div class="dl-card">
             <div class="dl-info">
-                <img src="//blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEilX-GyXu4kbI2v9Jji2-BJviqYGyGSBMs9WkRnNNVx1YB5YcfaPk36hEIRUWRTbLfuaSCNSSeaxd9B4lKC2qNgaoYYKtffywtr1FPsTKh_9IlUKpUJ3fIsnyYFgcxWE3cb7mW7BT08YYjTD5ScmqR__FogajqI6X-w_3sq3bJDml-T7Q/s90/image.png" alt="APK">
+                <img src="//blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEilX-GyXu4kbI2v9Jji2-BJviqYGyGSBMs9WkRnNNVx1YB5YcfaPk36hEIRUWRTbLfuaSCNSSeaxd9B4lKC2qNgaoYYKtffywtr1FPsTKh_9IlUKpUJ3fIsnyYFgcxWE3cb7mW7BT08YYjTD5ScmqR__FogajqI6X-w_3sq3bJDml-T7Q/s90/image.png" alt="SGen Magic Rampage icon">
                 <div>
-                    <div style="font-weight: bold;">SGen-9 99.999999% (Android)</div>
-                    <small style="color: var(--text-muted);">v8.8.8 • APK • Mediafire</small>
+                    <div class="dl-title">SGen Magic Rampage</div>
+                    <small class="dl-meta">APK • EXE • Dropbox • MediaFire</small>
                 </div>
             </div>
-            <a href="download/" class="dl-btn" data-i18n="btn_dl_apk">Download APK</a>
-        </div>
-
-        <div class="dl-card">
-            <div class="dl-info">
-                <img src="//blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEilX-GyXu4kbI2v9Jji2-BJviqYGyGSBMs9WkRnNNVx1YB5YcfaPk36hEIRUWRTbLfuaSCNSSeaxd9B4lKC2qNgaoYYKtffywtr1FPsTKh_9IlUKpUJ3fIsnyYFgcxWE3cb7mW7BT08YYjTD5ScmqR__FogajqI6X-w_3sq3bJDml-T7Q/s90/image.png" alt="PC">
-                <div>
-                    <div style="font-weight: bold;">SGen-9 Beta 0.68 (Windows)</div>
-                    <small style="color: var(--text-muted);">v8.8.8 • EXE • Mediafire</small>
-                </div>
-            </div>
-            <a href="download/" class="dl-btn" style="background: #4f46e5;" data-i18n="btn_dl_pc">Download PC</a>
+            <a href="download/" class="dl-btn">Download</a>
         </div>
 
     </div>

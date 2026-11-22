@@ -29,337 +29,405 @@
     }
     </script>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
     <style>
-        /* --- CLASSIC DARK HIGH-CONTRAST THEME --- */
+        /* --- NEOBRUTALISM THEME (MOBILE-FIRST) --- */
         :root {
-            --primary: #38bdf8;
-            --secondary: #60a5fa;
-            --danger: #f43f5e;
-            --bg: #111827;
-            --card-bg: #1f2937;
-            --text: #f9fafb;
-            --text-muted: #9ca3af;
-            --border: #374151;
-            --border-hover: #4b5563;
+            --ground: #FFFDF5;
+            --surface: #FFFFFF;
+            --ink: #000000;
+            --text-muted: #262626;
+            --primary: #4ADE80;
+            --yellow: #FFE500;
+            --pink: #FF6B9D;
+            --lime: #A3E635;
+            --cyan: #38BDF8;
+            --lilac: #C4B5FD;
+            --focus-ring: #0047FF;
+            --border-w: 3px;
+            --shadow: 4px 4px 0 #000000;
+            --shadow-lg: 6px 6px 0 #000000;
+            --font-display: 'Syne', 'Space Grotesk', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --font-body: 'Space Grotesk', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         }
 
         * { box-sizing: border-box; }
 
         body {
-            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            background-color: var(--bg);
-            color: var(--text);
+            font-family: var(--font-body);
+            background-color: var(--ground);
+            color: var(--ink);
             margin: 0;
-            padding: 20px 12px;
+            padding: 12px 10px 32px;
             display: flex;
             flex-direction: column;
             align-items: center;
             min-height: 100vh;
+            line-height: 1.55;
+        }
+
+        a:focus-visible,
+        button:focus-visible,
+        summary:focus-visible {
+            outline: 3px solid var(--focus-ring);
+            outline-offset: 3px;
         }
 
         h1, h2, h3 {
+            font-family: var(--font-display);
             margin: 0 0 12px 0;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
+            letter-spacing: -0.02em;
+            color: var(--ink);
         }
 
         h1 {
-            color: #ffffff;
             text-align: center;
-            font-size: 1.8rem;
+            font-size: 1.55rem;
+            line-height: 1.15;
             font-weight: 800;
+        }
+
+        .page-subtitle {
+            color: var(--text-muted);
+            font-weight: 700;
+            margin: 0 0 8px 0;
+        }
+
+        .page-hint {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            font-weight: 500;
+            margin: 0;
+        }
+
+        /* --- BACK NAV --- */
+        .back-nav {
+            width: 100%;
+            max-width: 700px;
+            margin-bottom: 14px;
+            padding-inline-end: 64px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--surface);
+            color: var(--ink);
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 700;
+            padding: 8px 14px;
+            min-height: 44px;
+            border: var(--border-w) solid var(--ink);
+            box-shadow: var(--shadow);
+            transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.1s ease;
+        }
+
+        .back-link:hover { background: var(--yellow); }
+
+        .back-link:active {
+            transform: translate(4px, 4px);
+            box-shadow: none;
         }
 
         /* --- CONTAINER --- */
         .main-container {
             width: 100%;
             max-width: 700px;
-            background: var(--card-bg);
-            border-radius: 8px;
-            padding: 28px;
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
-            border: 1px solid var(--border);
+            background: var(--surface);
+            padding: 20px 14px;
+            border: var(--border-w) solid var(--ink);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* --- ACCORDION (DETAILS) --- */
+        details {
+            background: var(--ground);
+            margin-top: 14px;
+            margin-bottom: 18px;
+            overflow: hidden;
+            border: var(--border-w) solid var(--ink);
+            box-shadow: var(--shadow);
+        }
+
+        summary {
+            padding: 14px 16px;
+            cursor: pointer;
+            font-weight: 800;
+            font-size: 0.95rem;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--cyan);
+            color: var(--ink);
+            min-height: 48px;
+            transition: transform 0.1s ease, background-color 0.1s ease;
+        }
+
+        summary::-webkit-details-marker { display: none; }
+        summary::after { content: '+'; font-size: 1.25rem; font-weight: 800; color: var(--ink); }
+        details[open] summary::after { content: '-'; }
+        details[open] summary { border-bottom: var(--border-w) solid var(--ink); }
+
+        summary:active {
+            transform: translate(2px, 2px);
+        }
+
+        .details-content {
+            padding: 16px;
+            font-size: 0.92rem;
+            line-height: 1.55;
+            color: var(--ink);
+            background: var(--surface);
+        }
+
+        .yt-warning-title {
+            margin-top: 0;
+            margin-bottom: 6px;
+            display: inline-block;
+            background: var(--yellow);
+            border: 2px solid var(--ink);
+            padding: 2px 8px;
+            color: var(--ink);
+            font-weight: 800;
+        }
+
+        .yt-warning-desc {
+            font-size: 0.9rem;
+            margin: 0 0 14px 0;
+            color: var(--text-muted);
+        }
+
+        .tut-images-row { display: flex; gap: 10px; margin-bottom: 4px; }
+        .tut-images-row img {
+            width: calc(50% - 5px);
+            border: var(--border-w) solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            object-fit: cover;
+            background: var(--ground);
         }
 
         /* --- STEPS SYSTEM --- */
         .step-box {
-            background: #111827;
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            padding: 18px;
-            margin-bottom: 16px;
-            transition: border-color 0.15s ease;
+            background: var(--ground);
+            border: var(--border-w) solid var(--ink);
+            box-shadow: var(--shadow);
+            padding: 16px 14px;
+            margin-bottom: 18px;
             position: relative;
-            overflow: hidden;
         }
 
         .step-box.active {
-            border-color: var(--primary);
+            background: var(--surface);
+        }
+
+        .step-box.completed {
+            background: #ECFDF5;
         }
 
         .step-box.locked {
-            opacity: 0.5;
+            opacity: 0.55;
             pointer-events: none;
-            filter: grayscale(1);
         }
 
         .step-header {
             display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 12px;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .step-header h3 {
+            font-size: 1rem;
+            margin-bottom: 0;
         }
 
         .step-badge {
-            background: var(--danger);
-            color: #ffffff;
-            padding: 3px 8px;
-            border-radius: 4px;
+            background: var(--pink);
+            color: var(--ink);
+            padding: 4px 10px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
             font-size: 0.75rem;
-            font-weight: 700;
+            font-weight: 800;
+            text-transform: uppercase;
         }
 
         .step-box.completed .step-badge {
-            background: #10b981;
-            color: #ffffff;
+            background: var(--primary);
+            color: var(--ink);
+        }
+
+        .step-hint {
+            margin: 12px 0 0;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 500;
+            line-height: 1.5;
         }
 
         /* --- BUTTONS --- */
         .action-btn {
             width: 100%;
             padding: 12px 16px;
-            border: none;
-            border-radius: 6px;
-            font-weight: 700;
+            border: var(--border-w) solid var(--ink);
+            box-shadow: var(--shadow);
+            font-family: var(--font-body);
+            font-weight: 800;
             font-size: 0.92rem;
             cursor: pointer;
             display: flex;
             justify-content: center;
             align-items: center;
             gap: 10px;
-            transition: background-color 0.15s ease;
+            transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.1s ease;
             text-decoration: none;
-            color: white;
-            min-height: 46px;
+            color: var(--ink);
+            min-height: 48px;
+            text-align: center;
+        }
+
+        .action-btn:active {
+            transform: translate(4px, 4px);
+            box-shadow: none;
         }
 
         .btn-task {
-            background: #374151;
-            color: white;
-            border: 1px solid #4b5563;
+            background: var(--yellow);
+            color: var(--ink);
         }
 
-        .btn-task:hover { background: #4b5563; }
-        .btn-task.loading { background: #4b5563; cursor: wait; }
+        .btn-task:hover { background: var(--pink); }
+        .btn-task.loading { background: var(--lilac); cursor: wait; }
         .btn-task.done {
-            background: #10b981;
-            color: #ffffff;
-            border-color: #10b981;
+            background: var(--primary);
+            color: var(--ink);
             pointer-events: none;
+            transform: translate(4px, 4px);
+            box-shadow: none;
         }
 
         .download-area {
             display: none;
-            animation: fadeIn 0.4s ease;
+            animation: fadeIn 0.25s ease;
         }
 
-        .btn-dl {
-            background: #2563eb;
-            margin-bottom: 12px;
-            text-transform: uppercase;
-            border-radius: 6px;
-        }
-
-        .btn-dl:hover { background: #1d4ed8; }
-        .btn-dl span { font-size: 0.82em; opacity: 0.85; font-weight: normal; margin-left: 5px; }
-
-        /* --- COMMUNITY & EXTRAS --- */
-        .community-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 12px;
-            margin-top: 24px;
-        }
-
-        .btn-social { background: #111827; font-size: 0.85rem; padding: 10px; border: 1px solid var(--border); border-radius: 6px; }
-        .btn-social img { width: 22px; height: 22px; }
-        .btn-discord:hover { background: #4f46e5 !important; border-color: #4f46e5 !important; }
-        .btn-facebook:hover { background: #1877F2 !important; border-color: #1877F2 !important; }
-        .btn-telegram:hover { background: #0284c7 !important; border-color: #0284c7 !important; }
-
-        /* --- ACCORDION (DETAILS) --- */
-        details {
-            background: #111827;
-            border-radius: 6px;
-            margin-top: 14px;
-            overflow: hidden;
-            border: 1px solid var(--border);
-        }
-
-        summary {
-            padding: 14px 16px;
-            cursor: pointer;
-            font-weight: 700;
-            font-size: 0.95rem;
-            list-style: none;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        summary::-webkit-details-marker { display: none; }
-        summary::after { content: '+'; font-size: 18px; color: var(--primary); }
-        details[open] summary::after { content: '-'; }
-        details[open] summary { border-bottom: 1px solid var(--border); }
-
-        .details-content {
-            padding: 16px;
-            font-size: 0.92rem;
-            line-height: 1.55;
-            color: #cbd5e1;
-        }
-
-        ul { padding-left: 20px; margin: 0; }
-        [dir="rtl"] ul { padding-left: 0; padding-right: 20px; }
-        li { margin-bottom: 4px; }
-
-        .highlight { color: var(--primary); }
-
-        /* --- ANIMATIONS --- */
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(8px); }
-            to   { opacity: 1; transform: translateY(0); }
-        }
-
-        .spinner {
-            width: 16px;
-            height: 16px;
-            border: 2px solid #fff;
-            border-top-color: transparent;
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-            display: none;
-        }
-
-        @keyframes spin { to { transform: rotate(360deg); } }
-
-        /* --- BACK NAV --- */
-        .back-nav {
-            width: 100%;
-            max-width: 700px;
-            margin-bottom: 12px;
-            padding: 0 4px;
-        }
-
-        .back-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            color: var(--text-muted);
-            text-decoration: none;
-            font-size: 0.85rem;
-            transition: color 0.2s;
-        }
-
-        .back-link:hover { color: var(--primary); }
-
-        /* --- FOOTER --- */
-        footer {
-            margin-top: 30px;
+        .unlocked-heading {
+            background: var(--lime);
+            border: var(--border-w) solid var(--ink);
+            box-shadow: var(--shadow);
+            padding: 10px 14px;
             text-align: center;
-            color: var(--text-muted);
-            font-size: 0.8rem;
-            width: 100%;
-            max-width: 700px;
-            padding-bottom: 20px;
+            margin-bottom: 16px;
+            font-size: 1.05rem;
         }
 
-        /* --- MOBILE RESPONSIVE --- */
-        @media (max-width: 600px) {
-            body { padding: 12px 8px; }
-            .community-grid { grid-template-columns: 1fr; }
-            .main-container { padding: 18px 14px; border-radius: 8px; }
-            h1 { font-size: 1.45rem; }
-            .step-header { flex-direction: column; align-items: flex-start; gap: 6px; }
-            .step-header h3 { font-size: 0.98rem; margin-bottom: 0; }
-            .btn-dl { font-size: 13px; padding: 12px 10px; }
-        }
-
-        .tut-images-row { display: flex; gap: 10px; margin-bottom: 15px; }
-        .tut-images-row img {
-            width: calc(50% - 5px);
-            border-radius: 6px;
-            border: 1px solid var(--border);
-            object-fit: cover;
-        }
-
-        @media (max-width: 480px) { .tut-images-row { gap: 8px; } }
-
-        /* --- UPDATE ANNOUNCEMENT BANNER --- */
-        .notice-banner {
-            background: linear-gradient(135deg, rgba(56, 189, 248, 0.12) 0%, rgba(37, 99, 235, 0.08) 100%);
-            border: 1px solid rgba(56, 189, 248, 0.35);
-            border-left: 4px solid var(--primary);
-            border-radius: 8px;
-            padding: 14px 18px;
-            margin-bottom: 22px;
+        .final-update-notice {
             display: flex;
-            align-items: center;
-            gap: 12px;
-            text-align: left;
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
-        }
-
-        [dir="rtl"] .notice-banner {
-            border-left: 1px solid rgba(56, 189, 248, 0.35);
-            border-right: 4px solid var(--primary);
-            text-align: right;
-        }
-
-        .notice-icon {
-            font-size: 1.35rem;
-            line-height: 1;
-            flex-shrink: 0;
-        }
-
-        .notice-text {
-            font-size: 0.95rem;
-            font-weight: 600;
-            color: #f0f9ff;
+            align-items: flex-start;
+            gap: 10px;
+            background: var(--yellow);
+            padding: 14px;
+            margin: 0 0 18px;
+            border: var(--border-w) solid var(--ink);
+            box-shadow: var(--shadow);
+            color: var(--ink);
+            font-weight: 800;
             line-height: 1.5;
+        }
+
+        .final-update-notice::before {
+            content: '📢';
+            flex-shrink: 0;
+            font-size: 1.2rem;
+            line-height: 1.4;
+        }
+
+        .final-update-notice p {
             margin: 0;
         }
 
-        .notice-content {
-            min-width: 0;
-            flex: 1;
+        .dl-card {
+            background: var(--ground);
+            padding: 16px 14px;
+            margin-bottom: 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 14px;
+            border: var(--border-w) solid var(--ink);
+            box-shadow: var(--shadow);
         }
 
-        .release-countdown {
-            margin-top: 10px;
-            padding: 10px 14px;
-            background: rgba(0, 0, 0, 0.28);
-            border: 1px solid rgba(56, 189, 248, 0.3);
-            border-radius: 6px;
-            color: var(--primary);
-            font-size: clamp(1.4rem, 5vw, 2rem);
-            font-weight: 900;
-            line-height: 1.1;
-            letter-spacing: 0.06em;
+        .dl-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .dl-info img {
+            width: 48px;
+            height: 48px;
+            flex-shrink: 0;
+            border: 2px solid var(--ink);
+            background: var(--surface);
+        }
+
+        .dl-title {
+            font-weight: 800;
+            font-size: 1rem;
+            color: var(--ink);
+        }
+
+        .dl-meta {
+            color: var(--text-muted);
+            font-size: 0.84rem;
+            font-weight: 700;
+        }
+
+        .dl-btn {
+            background: var(--lime);
+            color: var(--ink);
+            padding: 12px 18px;
+            border: var(--border-w) solid var(--ink);
+            box-shadow: var(--shadow);
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 0.9rem;
+            text-transform: uppercase;
             text-align: center;
-            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+            min-height: 46px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.1s ease;
         }
 
-        #released-content {
-            display: none;
+        .dl-btn--pc {
+            background: var(--pink);
+        }
+
+        .dl-btn:hover { background: var(--yellow); }
+
+        .dl-btn:active {
+            transform: translate(4px, 4px);
+            box-shadow: none;
         }
 
         /* --- NOTICE & INFO CARDS --- */
         .info-card {
-            background: #111827;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 16px 18px;
+            background: var(--ground);
+            border: var(--border-w) solid var(--ink);
+            box-shadow: var(--shadow);
+            padding: 16px;
             margin-bottom: 16px;
             text-align: left;
         }
@@ -370,18 +438,21 @@
 
         .info-card h4 {
             margin: 0 0 10px 0;
-            color: var(--primary);
-            font-size: 0.98rem;
-            font-weight: 700;
-            display: flex;
+            color: var(--ink);
+            background: var(--cyan);
+            border: 2px solid var(--ink);
+            display: inline-flex;
             align-items: center;
             gap: 8px;
+            padding: 3px 10px;
+            font-size: 0.95rem;
+            font-weight: 800;
         }
 
         .info-card p {
             margin: 0 0 8px 0;
-            font-size: 0.88rem;
-            color: #cbd5e1;
+            font-size: 0.9rem;
+            color: var(--text-muted);
             line-height: 1.55;
         }
 
@@ -392,8 +463,8 @@
         .info-card ul {
             margin: 0;
             padding-left: 20px;
-            color: #cbd5e1;
-            font-size: 0.88rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
             line-height: 1.55;
         }
 
@@ -404,6 +475,105 @@
 
         .info-card ul li {
             margin-bottom: 6px;
+        }
+
+        /* --- COMMUNITY & EXTRAS --- */
+        .community-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .btn-social {
+            width: auto;
+            font-size: 0.84rem;
+            padding: 8px 14px;
+            min-height: 40px;
+            gap: 7px;
+            color: var(--ink);
+        }
+        .btn-social img { width: 18px; height: 18px; }
+        .btn-discord { background: var(--lilac); }
+        .btn-telegram { background: var(--yellow); }
+        .btn-discord:hover,
+        .btn-telegram:hover { background: var(--lime); }
+
+        ul { padding-left: 20px; margin: 0; }
+        [dir="rtl"] ul { padding-left: 0; padding-right: 20px; }
+        li { margin-bottom: 4px; }
+
+        /* --- ANIMATIONS --- */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .spinner {
+            width: 18px;
+            height: 18px;
+            border: 3px solid var(--ink);
+            border-top-color: transparent;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            display: none;
+            flex-shrink: 0;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* --- FOOTER --- */
+        footer {
+            margin-top: 28px;
+            text-align: center;
+            color: var(--ink);
+            font-size: 0.84rem;
+            font-weight: 700;
+            width: 100%;
+            max-width: 700px;
+            background: var(--surface);
+            border: var(--border-w) solid var(--ink);
+            box-shadow: var(--shadow);
+            padding: 10px 16px;
+        }
+
+        footer p { margin: 0; }
+
+        /* ========================================= */
+        /*     TABLET & DESKTOP (MIN-WIDTH: 600px)   */
+        /* ========================================= */
+        @media (min-width: 600px) {
+            body { padding: 24px 16px 40px; }
+            .main-container { padding: 28px; }
+            h1 { font-size: 1.95rem; }
+            .step-header {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+            }
+            .dl-card {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+                padding: 16px 20px;
+            }
+            .dl-btn { width: auto; }
+        }
+
+        /* --- REDUCED MOTION --- */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                transition: none !important;
+                animation: none !important;
+            }
+            .back-link:active,
+            .action-btn:active,
+            .dl-btn:active,
+            summary:active,
+            .btn-task.done {
+                transform: none !important;
+            }
         }
     </style>
 </head>
@@ -416,25 +586,29 @@
 
     <div class="main-container">
 
-        <div style="text-align: center; margin-bottom: 24px;">
+        <div style="text-align: center; margin-bottom: 20px;">
             <h1 data-i18n="made_by_title">Made with 💖 by SDroiMod</h1>
-            <p style="color: var(--text-muted); margin-bottom: 10px;" data-i18n="dl_page_subtitle">Subscribe to our channel to unlock the download links.</p>
-            <p style="color: #bdbdbd; font-size: 0.95rem; margin: 0;" data-i18n="dl_page_hint">Click the button below to subscribe to SDroiMod. It will open YouTube in a new tab.</p>
-        </div>
-
-        <div class="notice-banner" id="release-banner">
-            <span class="notice-icon">📢</span>
-            <div class="notice-content">
-                <div class="notice-text" id="release-message" data-i18n="update_notice">A new version will be updated on 27/10/2026 at 20:00 (8:00 PM) GMT+7, please wait.</div>
-                <div class="release-countdown" id="release-countdown">00D 00:00:00</div>
+            <p class="page-subtitle" data-i18n="dl_page_subtitle">Subscribe to our channel to unlock the download links.</p>
+            <p class="page-hint" data-i18n="dl_page_hint">Click the button below to subscribe to SDroiMod. It will open YouTube in a new tab.</p>
+            <div class="community-grid">
+                <a href="https://discord.gg/yu74EJHm2d" target="_blank" rel="noopener noreferrer" class="action-btn btn-social btn-discord">
+                    <img src="https://cdn-icons-png.flaticon.com/512/5968/5968756.png" alt="Discord"> <span data-i18n="btn_discord_text">Join Discord</span>
+                </a>
+                <a href="https://t.me/sdroimod" target="_blank" rel="noopener noreferrer" class="action-btn btn-social btn-telegram">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg" alt="Telegram"> <span data-i18n="btn_telegram_text">Join Telegram</span>
+                </a>
             </div>
         </div>
+
+        <aside class="final-update-notice" role="note">
+            <p data-i18n="final_update_notice">This is the final update. Thank you for your continued support. I will remove all Magic Rampage content in December 2026.</p>
+        </aside>
 
         <details>
             <summary data-i18n="how_to_install">How to Install? (Click here)</summary>
             <div class="details-content">
-                <p style="margin-top: 0; color: var(--primary); font-weight: bold;" data-i18n="yt_warning_title">⚠️ Using YouTube's In-App Browser?</p>
-                <p style="font-size: 0.9rem; margin-bottom: 15px; color: #bbb;" data-i18n="yt_warning_desc">If you see an "X" button at the top, tap the <b>three dots</b> (top-right) and select <b>"Open in Browser"</b>. This ensures your steps are verified correctly.</p>
+                <p class="yt-warning-title" data-i18n="yt_warning_title">⚠️ Using YouTube's In-App Browser?</p>
+                <p class="yt-warning-desc" data-i18n="yt_warning_desc">If you see an "X" button at the top, tap the <b>three dots</b> (top-right) and select <b>"Open in Browser"</b>. This ensures your steps are verified correctly.</p>
                 <div class="tut-images-row">
                     <img src="tut_00.png" alt="Step 1" loading="lazy" decoding="async">
                     <img src="tut_01.png" alt="Step 2" loading="lazy" decoding="async">
@@ -451,42 +625,63 @@
                 <span class="spinner" id="spinner-1"></span>
                 <span id="text-1" data-i18n="step1_btn">Click here to open YouTube and subscribe to SDroiMod</span>
             </button>
-            <p style="margin: 12px 0 0; color: #bdbdbd; font-size: 0.9rem; line-height: 1.5;" data-i18n="step1_hint">Tap or click this button to subscribe. After it finishes, download links will unlock.</p>
+            <p class="step-hint" data-i18n="step1_hint">Tap or click this button to subscribe. After it finishes, download links will unlock.</p>
         </div>
 
         <div id="final-download" class="download-area">
-            <div class="notice-banner" id="release-waiting-panel" style="margin-bottom: 16px;">
-                <span class="notice-icon">📢</span>
-                <div class="notice-content">
-                    <div class="notice-text" data-i18n="update_notice">A new version will be updated on 27/10/2026 at 20:00 (8:00 PM) GMT+7, please wait.</div>
-                    <div class="release-countdown" id="download-countdown">00D 00:00:00</div>
-                </div>
+            <h3 class="unlocked-heading" data-i18n="dl_unlocked">🎉 Download links are now unlocked</h3>
+
+            <div class="info-card">
+                <h4 data-i18n="info_dl_help_title">❓ Having trouble downloading?</h4>
+                <p data-i18n="info_dl_help_desc1">If you cannot download from the main link, you can choose to download via <b>MediaFire</b> or <b>Dropbox</b> below.</p>
+                <p data-i18n="info_dl_help_desc2">If the link is blocked by your network or ISP, try using the <b>1.1.1.1 WARP</b> app <img src="https://play-lh.googleusercontent.com/PDwXxcvulfxi2bH4UjcMGJ7i0CQ7_QNypYohkhhg02zE7FdNTNRyF21-ikrLM5kyvcmNxtr77Va-7sS3NLbpNg=w480-h960-rw" height="18" width="18" style="vertical-align: middle;" alt="1.1.1.1"/> from Google Play to unblock your connection.</p>
             </div>
 
-            <div id="released-content">
-                <h3 style="color: var(--primary); text-align: center; margin-bottom: 16px;" data-i18n="dl_unlocked">🎉 Download links are now unlocked</h3>
-
-                <div class="info-card">
-                    <h4 data-i18n="info_dl_help_title">❓ Having trouble downloading?</h4>
-                    <p data-i18n="info_dl_help_desc1">If you cannot download from the main link, you can choose to download via <b>MediaFire</b> or <b>Dropbox</b> below.</p>
-                    <p data-i18n="info_dl_help_desc2">If the link is blocked by your network or ISP, try using the <b>1.1.1.1 WARP</b> app <img src="https://play-lh.googleusercontent.com/PDwXxcvulfxi2bH4UjcMGJ7i0CQ7_QNypYohkhhg02zE7FdNTNRyF21-ikrLM5kyvcmNxtr77Va-7sS3NLbpNg=w480-h960-rw" height="18" width="18" style="vertical-align: middle;" alt="1.1.1.1"/> from Google Play to unblock your connection.</p>
+            <div id="release-download-links">
+                <div class="dl-card">
+                    <div class="dl-info">
+                        <img src="//blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEilX-GyXu4kbI2v9Jji2-BJviqYGyGSBMs9WkRnNNVx1YB5YcfaPk36hEIRUWRTbLfuaSCNSSeaxd9B4lKC2qNgaoYYKtffywtr1FPsTKh_9IlUKpUJ3fIsnyYFgcxWE3cb7mW7BT08YYjTD5ScmqR__FogajqI6X-w_3sq3bJDml-T7Q/s90/image.png" alt="SGen Magic Rampage Android icon">
+                        <div>
+                            <div class="dl-title">SGen Magic Rampage (Android)</div>
+                            <small class="dl-meta">v9.9.9 • APK • MediaFire</small>
+                        </div>
+                    </div>
+                    <a href="https://www.mediafire.com/file/usp0w5m3izph3d8/SGenMagicRampage_9.9.9.apk/file" target="_blank" rel="noopener noreferrer" class="dl-btn">Download</a>
                 </div>
 
-                <p style="font-size: 0.85rem; color: var(--text-muted); text-align: center; margin-bottom: 12px;">Last updated: 27/10/2026</p>
-                <div id="release-download-links"></div>
-            </div>
-        </div>
+                <div class="dl-card">
+                    <div class="dl-info">
+                        <img src="//blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEilX-GyXu4kbI2v9Jji2-BJviqYGyGSBMs9WkRnNNVx1YB5YcfaPk36hEIRUWRTbLfuaSCNSSeaxd9B4lKC2qNgaoYYKtffywtr1FPsTKh_9IlUKpUJ3fIsnyYFgcxWE3cb7mW7BT08YYjTD5ScmqR__FogajqI6X-w_3sq3bJDml-T7Q/s90/image.png" alt="SGen Magic Rampage Android icon">
+                        <div>
+                            <div class="dl-title">SGen Magic Rampage (Android)</div>
+                            <small class="dl-meta">v9.9.9 • APK • Dropbox</small>
+                        </div>
+                    </div>
+                    <a href="https://www.dropbox.com/scl/fi/v65u1mhyj1lhlxqatlff8/SGenMagicRampage_9.9.9.apk?rlkey=vmnjo6098tp2o8vpm5buah0pg&amp;st=x49hfrqc&amp;dl=0" target="_blank" rel="noopener noreferrer" class="dl-btn">Download</a>
+                </div>
 
-        <div class="community-grid">
-            <a href="https://discord.gg/yu74EJHm2d" target="_blank" class="action-btn btn-social btn-discord">
-                <img src="https://cdn-icons-png.flaticon.com/512/5968/5968756.png" alt="Discord"> <span data-i18n="btn_discord_text">Join Discord</span>
-            </a>
-            <a href="https://www.facebook.com/groups/1267718328391518/" target="_blank" class="action-btn btn-social btn-facebook">
-                <img src="https://cdn-icons-png.flaticon.com/512/5968/5968764.png" alt="Facebook"> <span data-i18n="btn_facebook_text">Join Facebook</span>
-            </a>
-            <a href="https://t.me/sdroimod" target="_blank" class="action-btn btn-social btn-telegram">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg" alt="Telegram"> <span data-i18n="btn_telegram_text">Join Telegram</span>
-            </a>
+                <div class="dl-card">
+                    <div class="dl-info">
+                        <img src="//blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEilX-GyXu4kbI2v9Jji2-BJviqYGyGSBMs9WkRnNNVx1YB5YcfaPk36hEIRUWRTbLfuaSCNSSeaxd9B4lKC2qNgaoYYKtffywtr1FPsTKh_9IlUKpUJ3fIsnyYFgcxWE3cb7mW7BT08YYjTD5ScmqR__FogajqI6X-w_3sq3bJDml-T7Q/s90/image.png" alt="SGen Magic Rampage Windows icon">
+                        <div>
+                            <div class="dl-title">SGen Magic Rampage (Windows)</div>
+                            <small class="dl-meta">PC • ZIP • MediaFire</small>
+                        </div>
+                    </div>
+                    <a href="https://www.mediafire.com/file/k9pk3gxi6fgr5c6/SGenMagicRampagePC.zip/file" target="_blank" rel="noopener noreferrer" class="dl-btn dl-btn--pc">Download</a>
+                </div>
+
+                <div class="dl-card">
+                    <div class="dl-info">
+                        <img src="//blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEilX-GyXu4kbI2v9Jji2-BJviqYGyGSBMs9WkRnNNVx1YB5YcfaPk36hEIRUWRTbLfuaSCNSSeaxd9B4lKC2qNgaoYYKtffywtr1FPsTKh_9IlUKpUJ3fIsnyYFgcxWE3cb7mW7BT08YYjTD5ScmqR__FogajqI6X-w_3sq3bJDml-T7Q/s90/image.png" alt="SGen Magic Rampage Windows icon">
+                        <div>
+                            <div class="dl-title">SGen Magic Rampage (Windows)</div>
+                            <small class="dl-meta">PC • ZIP • Dropbox</small>
+                        </div>
+                    </div>
+                    <a href="https://www.dropbox.com/scl/fi/gl9raq5c6i29a77xnhlp4/SGenMagicRampagePC.zip?rlkey=0tijeszka64dgzmbn9wf5usyw&amp;st=n8ybpje0&amp;dl=0" target="_blank" rel="noopener noreferrer" class="dl-btn dl-btn--pc">Download</a>
+                </div>
+            </div>
         </div>
 
     </div>
@@ -502,169 +697,9 @@
         var S1_AT = 'sgen_s1_at';
         var S1_OK = 'sgen_s1_ok';
         var WAIT  = 5000;
-        var RELEASE_AT = Date.parse('2026-10-27T20:00:00+07:00');
-        var LINK_KEY = 'sdroimod123';
-        var releaseTimer = null;
-        var releaseIsLive = false;
-        var releaseTimeVerified = false;
-        var releaseVerificationStarted = false;
-        var releaseVerificationAttempts = 0;
-        var nextReleaseVerificationAt = 0;
-        var trustedClock = null;
-        var DOWNLOADS = [
-            {
-                platform: 'Android APK',
-                provider: 'Dropbox',
-                cipher: 'GxAGHxpXQEtGRURdAAAAGQ8AHB9RXB5LAQwFQgkNHgtXEA0EBFxcFgpEXEpDEQRdAwxbVR4CbAADFwFQQAIFVltQXhYTAhkMCAFuAwNDVC0LHAMIAV5cbB4LFkEIHQRbQ15YFh1PXF8HFlEDRgEaCRwJGwcHHVkFSxAKFxheH0kXRQ8HRw8TCQceDkJVXg5D'
-            },
-            {
-                platform: 'Android APK',
-                provider: 'MediaFire',
-                cipher: 'GxAGHxpXQEtGRURdCRcLAAwJDUNXHRALH0APBAMBHgdBClBDBgtcWAxFQFZEVl1fNh4IAV8LHh4FFQYKQB0FXEJSFAEtXlldXztVR10UAR0BNgAAAB9TQxhLFAYFCA=='
-            },
-            {
-                platform: 'Windows PC Build',
-                provider: 'Dropbox',
-                cipher: 'GxAGHxpXQEtGRURdAAAAGQ8AHB9RXB5LAQwFQgkNHkVfFhNLAwcKBg5UQ0EGXBYNDhQcVB5BVBYKS0IEDAgNUh9BEgkCDg4IQlUBAgNdHhsfVh8DD1RLDgVSG1pYDxkTS0UKAAIBBFoAAglBQApEVkBJGhlSFFNXBkMcABZPCQNZAQ=='
-            },
-            {
-                platform: 'Windows PC Build',
-                provider: 'MediaFire',
-                cipher: 'GxAGHxpXQEtGRURdCRcLAAwJDUNXHRALH0APBAMBHltSGlJGCxsaHwheAlwaCF0cDggBXRxfUhQNEUIbDAIUUFVWXlVCX1lDFQ1BHVUaCBc='
-            }
-        ];
 
         function t(k, fb) { return (window._t && window._t(k)) || fb; }
         function el(id)   { return document.getElementById(id); }
-
-        function decryptLink(cipher) {
-            var bytes = atob(cipher);
-            var result = '';
-            for (var i = 0; i < bytes.length; i++) {
-                result += String.fromCharCode(bytes.charCodeAt(i) ^ LINK_KEY.charCodeAt(i % LINK_KEY.length));
-            }
-            return result;
-        }
-
-        function appendDownloadLinks() {
-            var container = el('release-download-links');
-            if (!container || container.children.length) return;
-
-            DOWNLOADS.forEach(function (download) {
-                var link = document.createElement('a');
-                var provider = document.createElement('span');
-                var version = document.createElement('span');
-                link.href = decryptLink(download.cipher);
-                link.target = '_blank';
-                link.rel = 'noopener noreferrer';
-                link.className = 'action-btn btn-dl';
-                if (download.platform === 'Windows PC Build') link.style.background = '#4f46e5';
-                provider.textContent = download.provider;
-                version.textContent = '(v1000)';
-                link.appendChild(document.createTextNode('Download ' + download.platform + ' ('));
-                link.appendChild(provider);
-                link.appendChild(document.createTextNode(') '));
-                link.appendChild(version);
-                container.appendChild(link);
-            });
-        }
-
-        function formatCountdown(milliseconds) {
-            var totalSeconds = Math.max(0, Math.ceil(milliseconds / 1000));
-            var days = Math.floor(totalSeconds / 86400);
-            var hours = Math.floor((totalSeconds % 86400) / 3600);
-            var minutes = Math.floor((totalSeconds % 3600) / 60);
-            var seconds = totalSeconds % 60;
-            function pad(value) { return String(value).padStart(2, '0'); }
-            return pad(days) + 'D ' + pad(hours) + ':' + pad(minutes) + ':' + pad(seconds);
-        }
-
-        function setCountdownText(text) {
-            el('release-countdown').textContent = text;
-            el('download-countdown').textContent = text;
-        }
-
-        function getReleaseNow() {
-            if (!trustedClock) return Date.now();
-            return trustedClock.serverTime + (performance.now() - trustedClock.monotonicTime);
-        }
-
-        function verifyReleaseTime() {
-            if (releaseVerificationStarted) return;
-            releaseVerificationStarted = true;
-            setCountdownText('VERIFYING NETWORK TIME...');
-
-            var checkUrl = new URL(window.location.href);
-            checkUrl.searchParams.set('_release_time_check', Math.random().toString(36).slice(2));
-
-            fetch(checkUrl.toString(), {
-                method: 'HEAD',
-                cache: 'no-store',
-                credentials: 'same-origin'
-            }).then(function (response) {
-                if (!response.ok) throw new Error('Time check returned HTTP ' + response.status);
-
-                var dateHeader = response.headers.get('Date');
-                var serverTime = Date.parse(dateHeader || '');
-                if (!Number.isFinite(serverTime)) throw new Error('Time check did not return a valid Date header');
-
-                var ageSeconds = parseInt(response.headers.get('Age') || '0', 10);
-                if (!Number.isFinite(ageSeconds) || ageSeconds < 0) ageSeconds = 0;
-
-                var requestFinished = performance.now();
-                trustedClock = {
-                    serverTime: serverTime + (ageSeconds * 1000),
-                    monotonicTime: requestFinished
-                };
-                releaseTimeVerified = true;
-                releaseVerificationAttempts = 0;
-                updateReleaseState();
-            }).catch(function (error) {
-                releaseVerificationStarted = false;
-                releaseVerificationAttempts += 1;
-                var retryDelay = releaseVerificationAttempts < 3
-                    ? releaseVerificationAttempts * 2000
-                    : 15000;
-                if (releaseVerificationAttempts >= 3) releaseVerificationAttempts = 0;
-                nextReleaseVerificationAt = performance.now() + retryDelay;
-                setCountdownText('TIME CHECK FAILED — RETRYING...');
-                console.warn('Release time verification failed:', error);
-            });
-        }
-
-        function activateRelease() {
-            if (releaseIsLive) return;
-            releaseIsLive = true;
-            if (releaseTimer !== null) {
-                clearInterval(releaseTimer);
-                releaseTimer = null;
-            }
-
-            var message = el('release-message');
-            message.removeAttribute('data-i18n');
-            message.textContent = 'SGen-9 v1000 is now available for Android and Windows PC.';
-            el('release-countdown').style.display = 'none';
-            el('download-countdown').style.display = 'none';
-            el('release-waiting-panel').style.display = 'none';
-            el('released-content').style.display = 'block';
-            appendDownloadLinks();
-        }
-
-        function updateReleaseState() {
-            var remaining = RELEASE_AT - getReleaseNow();
-            if (remaining <= 0) {
-                if (releaseTimeVerified) activateRelease();
-                else if (performance.now() >= nextReleaseVerificationAt) verifyReleaseTime();
-                return;
-            }
-
-            setCountdownText(formatCountdown(remaining));
-        }
-
-        function initRelease() {
-            updateReleaseState();
-            if (!releaseIsLive) releaseTimer = setInterval(updateReleaseState, 1000);
-        }
 
         function markStep1Loading() {
             el('text-1').textContent  = t('checking_sub', 'Checking Subscription...');
@@ -723,21 +758,15 @@
 
         // Restore state on page load (covers tab-eviction reloads)
         if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', function () { restoreState(); initRelease(); });
+            document.addEventListener('DOMContentLoaded', restoreState);
         } else {
             restoreState();
-            initRelease();
         }
 
         // Resume pending steps when user returns from YouTube
         document.addEventListener('visibilitychange', function () {
-            if (!document.hidden) {
-                checkPending();
-                updateReleaseState();
-            }
+            if (!document.hidden) checkPending();
         });
-        window.addEventListener('focus', updateReleaseState);
-        window.addEventListener('pageshow', updateReleaseState);
     })();
     </script>
 
