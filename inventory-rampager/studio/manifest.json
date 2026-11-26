@@ -547,8 +547,8 @@
     "pet_ballerina",
     "pet_beholder",
     "pet_christmas_2024",
-    "pet_christmas_2026",
     "pet_christmas_2024a",
+    "pet_christmas_2026",
     "pet_cthulhu",
     "pet_cthulhu_purple",
     "pet_cueio",
@@ -565,5 +565,17 @@
     "pet_reidi",
     "pet_skull",
     "pet_travesso"
+  ],
+  "particles": [
+    "character_armor_high_elf_robe",
+    "character_armor_kings_cosmos",
+    "character_armor_light_modelement",
+    "character_armor_patroller_cosmos",
+    "character_armor_penumbra_plus",
+    "character_armor_ring_cosmos",
+    "character_armor_shiny_drops_effect",
+    "character_armor_white_cosmos",
+    "character_armor_windblow_plus",
+    "sparkle_purple"
   ]
 }
